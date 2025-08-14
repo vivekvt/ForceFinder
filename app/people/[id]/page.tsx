@@ -10,25 +10,25 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Separator } from '@/components/ui/separator';
-import { 
-  ArrowLeft, 
-  User, 
-  Eye, 
-  Ruler, 
-  Weight, 
+import {
+  ArrowLeft,
+  User,
+  Eye,
+  Ruler,
+  Weight,
   Calendar,
   Home,
   Film,
   Rocket,
   Car,
-  Users
+  Users,
 } from 'lucide-react';
 
 export default function PersonDetailPage() {
   const params = useParams();
   const router = useRouter();
   const personId = params.id as string;
-  
+
   const [person, setPerson] = useState<Person | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -36,7 +36,7 @@ export default function PersonDetailPage() {
   useEffect(() => {
     const fetchPerson = async () => {
       if (!personId) return;
-      
+
       try {
         setLoading(true);
         const response = await peopleApi.getById(personId);
@@ -54,10 +54,14 @@ export default function PersonDetailPage() {
 
   const getGenderColor = (gender: string) => {
     switch (gender.toLowerCase()) {
-      case 'male': return 'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200';
-      case 'female': return 'bg-pink-100 text-pink-800 dark:bg-pink-900 dark:text-pink-200';
-      case 'hermaphrodite': return 'bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-200';
-      default: return 'bg-gray-100 text-gray-800 dark:bg-gray-800 dark:text-gray-200';
+      case 'male':
+        return 'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200';
+      case 'female':
+        return 'bg-pink-100 text-pink-800 dark:bg-pink-900 dark:text-pink-200';
+      case 'hermaphrodite':
+        return 'bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-200';
+      default:
+        return 'bg-gray-100 text-gray-800 dark:bg-gray-800 dark:text-gray-200';
     }
   };
 
@@ -67,13 +71,13 @@ export default function PersonDetailPage() {
         <div className="mb-6">
           <Skeleton className="h-10 w-32" />
         </div>
-        
+
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-8">
             <Skeleton className="h-12 w-96 mx-auto mb-4" />
             <Skeleton className="h-6 w-48 mx-auto" />
           </div>
-          
+
           <div className="grid gap-8 lg:grid-cols-3">
             <div className="lg:col-span-2">
               <Card>
@@ -92,7 +96,7 @@ export default function PersonDetailPage() {
                 </CardContent>
               </Card>
             </div>
-            
+
             <div className="space-y-6">
               {Array.from({ length: 4 }).map((_, i) => (
                 <Card key={i}>
@@ -115,15 +119,15 @@ export default function PersonDetailPage() {
     return (
       <div className="container mx-auto px-4 py-8">
         <div className="text-center">
-          <div className="text-red-500 text-xl mb-4">⚠️ {error || 'Person not found'}</div>
+          <div className="text-red-500 text-xl mb-4">
+            ⚠️ {error || 'Person not found'}
+          </div>
           <div className="space-x-4">
             <Button onClick={() => router.back()} variant="outline">
               <ArrowLeft className="h-4 w-4 mr-2" />
               Go Back
             </Button>
-            <Button onClick={() => window.location.reload()}>
-              Try Again
-            </Button>
+            <Button onClick={() => window.location.reload()}>Try Again</Button>
           </div>
         </div>
       </div>
@@ -150,11 +154,11 @@ export default function PersonDetailPage() {
               {person.gender}
             </Badge>
           </div>
-          
+
           <h1 className="text-4xl md:text-6xl font-bold mb-4 bg-gradient-to-r from-blue-400 to-blue-600 bg-clip-text text-transparent">
             {person.name}
           </h1>
-          
+
           <div className="flex items-center justify-center gap-2 text-muted-foreground">
             <Calendar className="h-4 w-4" />
             <span>Born {person.birth_year}</span>
@@ -181,17 +185,21 @@ export default function PersonDetailPage() {
                         <span className="font-medium">Height</span>
                       </div>
                       <span className="text-muted-foreground">
-                        {person.height === 'unknown' ? 'Unknown' : `${person.height} cm`}
+                        {person.height === 'unknown'
+                          ? 'Unknown'
+                          : `${person.height} cm`}
                       </span>
                     </div>
-                    
+
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
                         <Weight className="h-4 w-4 text-muted-foreground" />
                         <span className="font-medium">Mass</span>
                       </div>
                       <span className="text-muted-foreground">
-                        {person.mass === 'unknown' ? 'Unknown' : `${person.mass} kg`}
+                        {person.mass === 'unknown'
+                          ? 'Unknown'
+                          : `${person.mass} kg`}
                       </span>
                     </div>
 
@@ -200,7 +208,9 @@ export default function PersonDetailPage() {
                         <Eye className="h-4 w-4 text-muted-foreground" />
                         <span className="font-medium">Eye Color</span>
                       </div>
-                      <span className="text-muted-foreground capitalize">{person.eye_color}</span>
+                      <span className="text-muted-foreground capitalize">
+                        {person.eye_color}
+                      </span>
                     </div>
                   </div>
 
@@ -208,28 +218,45 @@ export default function PersonDetailPage() {
                     <div className="flex items-center justify-between">
                       <span className="font-medium">Hair Color</span>
                       <div className="flex items-center gap-2">
-                        <div className="h-4 w-4 rounded-full border border-muted-foreground/30" style={{
-                          backgroundColor: person.hair_color === 'none' ? 'transparent' : 
-                                         person.hair_color === 'brown' ? '#8B4513' :
-                                         person.hair_color === 'black' ? '#000000' :
-                                         person.hair_color === 'blond' || person.hair_color === 'blonde' ? '#FFD700' :
-                                         person.hair_color === 'white' ? '#FFFFFF' :
-                                         person.hair_color === 'grey' || person.hair_color === 'gray' ? '#808080' :
-                                         person.hair_color === 'auburn' ? '#A52A2A' :
-                                         '#8B4513'
-                        }} />
-                        <span className="text-muted-foreground capitalize">{person.hair_color}</span>
+                        <div
+                          className={`h-4 w-4 rounded-full border border-muted-foreground/30 ${
+                            person.hair_color === 'none'
+                              ? 'bg-transparent'
+                              : person.hair_color === 'brown'
+                              ? 'bg-amber-700'
+                              : person.hair_color === 'black'
+                              ? 'bg-slate-900 dark:bg-slate-800'
+                              : person.hair_color === 'blond' ||
+                                person.hair_color === 'blonde'
+                              ? 'bg-yellow-400'
+                              : person.hair_color === 'white'
+                              ? 'bg-slate-100 dark:bg-slate-200'
+                              : person.hair_color === 'grey' ||
+                                person.hair_color === 'gray'
+                              ? 'bg-slate-500'
+                              : person.hair_color === 'auburn'
+                              ? 'bg-red-800'
+                              : 'bg-amber-700'
+                          }`}
+                        />
+                        <span className="text-muted-foreground capitalize">
+                          {person.hair_color}
+                        </span>
                       </div>
                     </div>
 
                     <div className="flex items-center justify-between">
                       <span className="font-medium">Skin Color</span>
-                      <span className="text-muted-foreground capitalize">{person.skin_color}</span>
+                      <span className="text-muted-foreground capitalize">
+                        {person.skin_color}
+                      </span>
                     </div>
 
                     <div className="flex items-center justify-between">
                       <span className="font-medium">Birth Year</span>
-                      <span className="text-muted-foreground">{person.birth_year}</span>
+                      <span className="text-muted-foreground">
+                        {person.birth_year}
+                      </span>
                     </div>
                   </div>
                 </div>
@@ -306,7 +333,9 @@ export default function PersonDetailPage() {
                   {person.species.length || 1}
                 </div>
                 <div className="text-center text-sm text-muted-foreground">
-                  {person.species.length === 0 ? 'Human (default)' : 'species affiliations'}
+                  {person.species.length === 0
+                    ? 'Human (default)'
+                    : 'species affiliations'}
                 </div>
               </CardContent>
             </Card>

@@ -9,6 +9,8 @@ import {
   CardContent,
 } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { Meteors } from '@/components/magicui/meteors';
+import { Particles } from '@/components/magicui/particles';
 // import PageHeader from '@/components/PageHeader';
 
 const endpoints = [
@@ -52,7 +54,8 @@ const endpoints = [
 
 export default function HomePage() {
   return (
-    <main className="p-6 max-w-6xl mx-auto">
+    <main className="relative overflow-hidden p-6 max-w-6xl mx-auto">
+      <Meteors number={50} />
       {/* Hero Section */}
       <section className="text-center space-y-4 py-10">
         <h1 className="text-4xl md:text-5xl font-bold tracking-tight">
@@ -73,7 +76,6 @@ export default function HomePage() {
           </Link>
         </div>
       </section>
-
       {/* Grid of Endpoints */}
       <section className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 py-10">
         {endpoints.map((ep) => (
