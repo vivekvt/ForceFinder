@@ -51,12 +51,28 @@ const Chatbot = () => {
 
   const { messages, status, sendMessage } = useChat();
 
+  // Initial welcome message
+  const welcomeMessage = {
+    id: 'welcome-message',
+    role: 'assistant' as const,
+    parts: [
+      {
+        type: 'text' as const,
+        text: "👋 Welcome to ForceFinder! 🌟\n\nI'm your Star Wars AI companion, ready to help you explore the galaxy far, far away. I have comprehensive knowledge about:\n\n• **Films** - All Star Wars movies and their details\n• **Characters** - Heroes, villains, and everyone in between\n• **Planets** - Worlds across the galaxy\n• **Species** - The diverse alien races\n• **Starships** - Iconic vessels and their specifications\n• **Vehicles** - From speeders to walkers\n\nWhat would you like to discover about the Star Wars universe? ⚔️✨",
+      },
+    ],
+  };
+
+  // Combine welcome message with chat messages
+  const allMessages =
+    messages.length === 0 ? [welcomeMessage, ...messages] : messages;
+
   return (
     <div className="max-w-4xl mx-auto p-6 relative size-full rounded-lg border h-[600px]">
       <div className="flex flex-col h-full">
         <Conversation>
           <ConversationContent>
-            {messages.map((message) => (
+            {allMessages.map((message) => (
               <Message from={message.role} key={message.id}>
                 <MessageContent>
                   {message.parts.map((part, i) => {

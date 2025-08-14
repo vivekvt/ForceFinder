@@ -18,6 +18,24 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: appConfig.title,
   description: appConfig.description,
+  openGraph: {
+    title: appConfig.title,
+    description: appConfig.description,
+    images: [
+      {
+        url: '/forcefinder.png',
+        width: 1200,
+        height: 630,
+        alt: 'ForceFinder - Find your force',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: appConfig.title,
+    description: appConfig.description,
+    images: ['/forcefinder.png'],
+  },
 };
 
 export default function RootLayout({
