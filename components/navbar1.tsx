@@ -29,8 +29,8 @@ const Navbar1 = () => {
   };
 
   return (
-    <nav className="bg-background">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <nav className="bg-transparent">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 ">
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
           <Link href="/" className="flex items-center space-x-2">
@@ -50,11 +50,6 @@ const Navbar1 = () => {
                 {item.title}
               </Link>
             ))}
-            <Link href="/chat">
-              <Button variant="outline" size="sm">
-                Chat
-              </Button>
-            </Link>
             <ThemeToggle />
           </div>
 
@@ -90,15 +85,6 @@ const Navbar1 = () => {
                   {item.title}
                 </Link>
               ))}
-              <Link
-                href="/chat"
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="block px-3 py-2"
-              >
-                <Button variant="outline" size="sm" className="w-full">
-                  Chat
-                </Button>
-              </Link>
             </div>
           </div>
         )}

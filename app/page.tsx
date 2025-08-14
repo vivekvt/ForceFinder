@@ -54,8 +54,7 @@ const endpoints = [
 
 export default function HomePage() {
   return (
-    <main className="relative overflow-hidden p-6 max-w-6xl mx-auto">
-      <Meteors number={50} />
+    <main className="p-6 max-w-6xl mx-auto">
       {/* Hero Section */}
       <section className="text-center space-y-4 py-10">
         <h1 className="text-4xl md:text-5xl font-bold tracking-tight">
@@ -81,7 +80,7 @@ export default function HomePage() {
         {endpoints.map((ep) => (
           <Card
             key={ep.name}
-            className="flex flex-col justify-between hover:shadow-lg transition overflow-hidden"
+            className="flex flex-col justify-between hover:shadow-lg transition overflow-hidden pt-0"
           >
             <div className="relative w-full h-48">
               <Image

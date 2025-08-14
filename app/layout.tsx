@@ -4,6 +4,9 @@ import './globals.css';
 import { Navbar1 } from '@/components/navbar1';
 import { appConfig } from '@/lib/appConfig';
 import { ThemeProvider } from '@/components/theme-provider';
+import FloatingChat from '@/components/floating-chat';
+import { Particles } from '@/components/magicui/particles';
+import { Meteors } from '@/components/magicui/meteors';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -46,7 +49,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased rela`}
       >
         <ThemeProvider
           attribute="class"
@@ -54,8 +57,11 @@ export default function RootLayout({
           enableSystem={false}
           disableTransitionOnChange
         >
+          <Meteors number={50} />
+          <Particles className="absolute inset-0" quantity={200} />
           <Navbar1 />
           {children}
+          <FloatingChat />
         </ThemeProvider>
       </body>
     </html>

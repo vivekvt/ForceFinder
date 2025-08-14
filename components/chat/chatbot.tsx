@@ -58,7 +58,7 @@ const Chatbot = () => {
     parts: [
       {
         type: 'text' as const,
-        text: "👋 Welcome to ForceFinder! 🌟\n\nI'm your Star Wars AI companion, ready to help you explore the galaxy far, far away. I have comprehensive knowledge about:\n\n• **Films** - All Star Wars movies and their details\n• **Characters** - Heroes, villains, and everyone in between\n• **Planets** - Worlds across the galaxy\n• **Species** - The diverse alien races\n• **Starships** - Iconic vessels and their specifications\n• **Vehicles** - From speeders to walkers\n\nWhat would you like to discover about the Star Wars universe? ⚔️✨",
+        text: "👋 Welcome to ForceFinder! 🌟\n\nI'm your Star Wars AI companion, ready to help you",
       },
     ],
   };
@@ -68,7 +68,7 @@ const Chatbot = () => {
     messages.length === 0 ? [welcomeMessage, ...messages] : messages;
 
   return (
-    <div className="max-w-4xl mx-auto p-6 relative size-full rounded-lg border h-[600px]">
+    <div className="relative size-full flex flex-col h-full">
       <div className="flex flex-col h-full">
         <Conversation>
           <ConversationContent>
@@ -94,7 +94,10 @@ const Chatbot = () => {
           <ConversationScrollButton />
         </Conversation>
 
-        <PromptInput onSubmit={handleSubmit} className="mt-4">
+        <PromptInput
+          onSubmit={handleSubmit}
+          className="border-0 rounded-none rounded-b-2xl"
+        >
           <PromptInputTextarea
             onChange={(e) => setText(e.target.value)}
             value={text}
