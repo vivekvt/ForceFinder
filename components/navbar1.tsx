@@ -22,6 +22,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from '@/components/ui/sheet';
+import { appConfig } from '@/lib/appConfig';
 
 interface MenuItem {
   title: string;
@@ -53,10 +54,10 @@ interface Navbar1Props {
 
 const Navbar1 = ({
   logo = {
-    url: 'https://www.shadcnblocks.com',
+    url: '/',
     src: 'https://deifkwefumgah.cloudfront.net/shadcnblocks/block/logos/shadcnblockscom-icon.svg',
     alt: 'logo',
-    title: 'StarWars',
+    title: appConfig.title,
   },
   menu = [
     { title: 'Flims', url: '/films' },
@@ -114,9 +115,6 @@ const Navbar1 = ({
           <div className="flex gap-2">
             <Button asChild variant="outline" size="sm">
               <a href={auth.login.url}>{auth.login.title}</a>
-            </Button>
-            <Button asChild size="sm">
-              <a href={auth.signup.url}>{auth.signup.title}</a>
             </Button>
           </div>
         </nav>
