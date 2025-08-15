@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 'use client';
 
 import { CodeBlock, CodeBlockCopyButton } from './code-block';
@@ -285,7 +286,7 @@ const components: Options['components'] = {
     <blockquote
       className={cn(
         'my-4 border-l-4 border-muted-foreground/30 pl-4 italic text-muted-foreground',
-        className,
+        className
       )}
       {...props}
     >
@@ -303,7 +304,7 @@ const components: Options['components'] = {
       <code
         className={cn(
           'rounded bg-muted px-1.5 py-0.5 font-mono text-sm',
-          className,
+          className
         )}
         {...props}
       />
@@ -321,9 +322,9 @@ const components: Options['components'] = {
     if (
       isValidElement(children) &&
       children.props &&
-      typeof children.props.children === 'string'
+      typeof (children.props as any).children === 'string'
     ) {
-      code = children.props.children;
+      code = (children.props as any).children;
     } else if (typeof children === 'string') {
       code = children;
     }
@@ -364,7 +365,7 @@ export const Response = memo(
       <div
         className={cn(
           'size-full [&>*:first-child]:mt-0 [&>*:last-child]:mb-0',
-          className,
+          className
         )}
         {...props}
       >
@@ -382,7 +383,7 @@ export const Response = memo(
       </div>
     );
   },
-  (prevProps, nextProps) => prevProps.children === nextProps.children,
+  (prevProps, nextProps) => prevProps.children === nextProps.children
 );
 
 Response.displayName = 'Response';
